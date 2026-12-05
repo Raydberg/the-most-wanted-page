@@ -309,11 +309,22 @@
         .back-btn { top: max(1rem, env(safe-area-inset-top)); left: max(1rem, env(safe-area-inset-left)); }
         #social-links { bottom: max(1rem, env(safe-area-inset-bottom)); right: max(1rem, env(safe-area-inset-right)); }
 
-        /* Redes más compactas en móvil */
+        /* Celular: redes como barra inferior y controles táctiles de 44px */
         @media (max-width: 639px) {
-            #social-links { gap: 0.6rem; padding: 0.35rem 0.55rem; }
-            #social-links svg { width: 1.2rem; height: 1.2rem; }
-            .back-btn { font-size: 1.05rem; padding: 0.3rem 0.65rem; }
+            #social-links {
+                left: 0; right: 0; bottom: 0; justify-content: center; gap: 0.25rem;
+                padding: 0.75rem 1rem calc(max(3px, env(safe-area-inset-bottom)) + 15px);
+                border: 0; border-radius: 0; pointer-events: none;
+                background: linear-gradient(to top, rgba(5, 5, 5, 0.96) 65%, rgba(5, 5, 5, 0));
+                backdrop-filter: none; -webkit-backdrop-filter: none;
+            }
+            #social-links a { pointer-events: auto; min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+            #social-links a[title="VSCO"] { position: relative; min-width: 0; min-height: 30px; margin-left: 0.5rem; padding: 0 0.6rem; }
+            #social-links a[title="VSCO"]::after { content: ''; position: absolute; inset: -7px -6px; }
+            #social-links svg { width: 1.35rem; height: 1.35rem; }
+            #view-gallery { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+            .center-poster { --ph: clamp(18rem, 52vh, 32rem); }
+            .back-btn { font-size: 1.05rem; min-height: 44px; padding: 0.4rem 0.8rem; }
             .price-sticker { font-size: 1.35rem; right: -6px; }
             .credit-num { font-size: 2.6rem; }
             .ticket { -webkit-mask: none; mask: none; border-radius: 10px; }
@@ -353,6 +364,7 @@
         .dev-credit .dev-sep { width: 1px; height: 7px; background: rgba(255, 255, 255, 0.25); }
         .dev-credit svg { width: 9px; height: 9px; }
         @media (min-width: 768px) { .dev-credit { font-size: 9px; bottom: max(8px, env(safe-area-inset-bottom)); } }
+        @media (max-width: 639px) { .dev-credit { font-size: 9px; z-index: 55; } }
 
         /* ---------- FOTO DEL EQUIPO ---------- */
         .team-photo { position: relative; width: 100%; max-width: 64rem; margin: 0 auto 4.5rem; transform: rotate(-0.8deg); transition: transform 0.5s ease; }
@@ -435,19 +447,19 @@
         </div>
 
         <div class="absolute bottom-4 left-2 right-2 md:bottom-8 md:left-12 z-10 flex justify-start">
-            <nav class="glass-menu rounded-xl p-3 md:p-4 max-w-full overflow-x-auto hide-scrollbar">
-                <ul class="flex flex-row items-center space-x-4 md:space-x-8 text-center font-bebas text-lg md:text-2xl">
-                    <li><button id="btn-go-gallery" class="nav-link uppercase tracking-wider text-white">Secuencia</button></li>
+            <nav class="glass-menu rounded-xl w-full sm:w-auto px-3 py-1 sm:p-3 md:p-4 max-w-full overflow-x-auto hide-scrollbar">
+                <ul class="flex flex-row items-center justify-between sm:justify-start sm:space-x-4 md:space-x-8 text-center font-bebas text-lg md:text-2xl">
+                    <li><button id="btn-go-gallery" class="nav-link uppercase tracking-wider text-white py-2.5 sm:py-0">Secuencia</button></li>
                     <li class="text-white/30 text-xl">|</li>
-                    <li><button id="btn-go-home" class="nav-link uppercase tracking-wider text-white text-red-500">Inicio</button></li>
+                    <li><button id="btn-go-home" class="nav-link uppercase tracking-wider text-white text-red-500 py-2.5 sm:py-0">Inicio</button></li>
                     <li class="text-white/30 text-xl">|</li>
                     <li>
-                        <button id="btn-go-project" class="nav-link uppercase tracking-wider text-white flex items-center gap-1">
-                            Proyecto <span class="text-[10px] md:text-xs font-sans tracking-normal opacity-70">(Créditos)</span>
+                        <button id="btn-go-project" class="nav-link uppercase tracking-wider text-white flex items-center gap-1 py-2.5 sm:py-0">
+                            Proyecto <span class="hidden sm:inline text-[10px] md:text-xs font-sans tracking-normal opacity-70">(Créditos)</span>
                         </button>
                     </li>
                     <li class="text-white/30 text-xl">|</li>
-                    <li><button id="btn-go-merch" class="nav-link uppercase tracking-wider text-white">Merch</button></li>
+                    <li><button id="btn-go-merch" class="nav-link uppercase tracking-wider text-white py-2.5 sm:py-0">Merch</button></li>
                 </ul>
             </nav>
         </div>
