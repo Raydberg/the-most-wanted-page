@@ -412,6 +412,34 @@
         }
         @media (hover: none) { .team-photo:hover { transform: none; } .team-photo-img img { filter: grayscale(0.5) contrast(1.1); } .team-photo-img::before { opacity: 0.7; } }
 
+        /* ---------- DOCUMENTAL: reproductor que carga YouTube al tocar ---------- */
+        #documental { scroll-margin-top: 1.5rem; }
+        .doc-screen { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+        .doc-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .doc-facade { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; width: 100%; cursor: pointer; }
+        .doc-facade[hidden] { display: none; }
+        .doc-facade img {
+            position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+            filter: grayscale(0.7) contrast(1.15) brightness(0.7); transition: filter 0.6s ease, transform 0.8s ease;
+        }
+        .doc-facade::before {
+            content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+            background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.6)), rgba(139, 0, 0, 0.25);
+            mix-blend-mode: multiply; transition: opacity 0.6s ease;
+        }
+        .doc-stamp {
+            position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 0.6rem;
+            background: var(--rock-red); color: #fff; border: 2px solid #fff;
+            font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.14em; line-height: 1; font-size: clamp(1.3rem, 3vw, 2rem);
+            padding: 0.65rem 1.3rem 0.6rem; transform: rotate(-2deg); transition: transform 0.3s ease, background 0.3s ease;
+        }
+        .doc-stamp svg { width: 1em; height: 1em; }
+        .doc-facade:hover img, .doc-facade:focus-visible img { filter: grayscale(0) contrast(1.05) brightness(0.85); transform: scale(1.03); }
+        .doc-facade:hover::before, .doc-facade:focus-visible::before { opacity: 0.5; }
+        .doc-facade:hover .doc-stamp, .doc-facade:focus-visible .doc-stamp { transform: rotate(0) scale(1.05); background: var(--rock-red-bright); }
+        .doc-facade:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+        @media (hover: none) { .doc-facade img { filter: grayscale(0.35) contrast(1.1) brightness(0.8); } }
+
         .start-logo {
             width: clamp(11rem, 34vw, 21rem); height: auto; display: block; user-select: none;
             filter: drop-shadow(0 2px 10px rgba(0,0,0,0.9)) drop-shadow(0 0 22px rgba(139,0,0,0.45));
@@ -533,7 +561,7 @@
                     <div class="poster-frame w-fit max-w-full p-3 md:p-4 pb-4 md:pb-5 flex flex-col items-center">
                         <div class="center-poster relative group">
                             <div class="poster-hover absolute inset-0 bg-black/65 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
-                                <button id="btn-poster-details" class="bg-red-800 text-white font-bebas px-5 py-2 md:px-6 md:py-3 border-2 border-white hover:bg-red-900 text-xl md:text-2xl tracking-widest transform -rotate-2 transition hover:rotate-0">VER DETALLES</button>
+                                <button id="btn-poster-details" class="bg-red-800 text-white font-bebas px-3 py-2 sm:px-5 md:px-6 md:py-3 border-2 border-white hover:bg-red-900 text-lg sm:text-xl md:text-2xl tracking-widest whitespace-nowrap transform -rotate-2 transition hover:rotate-0">VER DOCUMENTAL</button>
                             </div>
                         </div>
                         <span class="font-special text-[10px] tracking-widest text-gray-400 mt-3 uppercase text-center">Presentado por: focoalterno.pe</span>
@@ -731,6 +759,27 @@
                 <h3 class="font-bebas text-xl sm:text-3xl md:text-5xl text-red-600 tracking-[0.25em] sm:tracking-[0.35em] mt-3 inline-block border-y border-gray-800 py-2 px-4 sm:px-6">DOCUMENTAL</h3>
             </div>
 
+            <!-- Documental y tráiler: YouTube se carga recién cuando el visitante toca reproducir -->
+            <section id="documental" class="w-full max-w-4xl mb-14 md:mb-20" aria-label="Documental y tráiler">
+                <div class="grid grid-cols-2 gap-3 max-w-md mx-auto mb-7" role="group" aria-label="Elegir video">
+                    <button type="button" class="doc-tab btn-rock primary" data-video="documental" aria-pressed="true">Documental</button>
+                    <button type="button" class="doc-tab btn-rock" data-video="trailer" aria-pressed="false">Tráiler</button>
+                </div>
+                <div class="team-photo-frame tape">
+                    <div id="doc-screen" class="doc-screen">
+                        <a id="doc-play" class="doc-facade" href="https://www.youtube.com/watch?v=_ngZRIhdNpY" target="_blank" rel="noopener" aria-label="Documental The Most Wanted en YouTube (se abre en otra pestaña)">
+                            <img id="doc-thumb" src="https://i.ytimg.com/vi/_ngZRIhdNpY/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+                            <span class="team-corner tl"></span><span class="team-corner tr"></span><span class="team-corner bl"></span><span class="team-corner br"></span>
+                            <span class="doc-stamp">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                                <span id="doc-stamp-label">Ver en YouTube</span>
+                            </span>
+                        </a>
+                    </div>
+                    <div class="team-photo-strip" aria-hidden="true"><span id="doc-strip-label">▶ Documental</span><span>Foco Alterno</span><span>Cartavio · Perú</span></div>
+                </div>
+            </section>
+
             <div class="synopsis p-5 pt-8 md:p-12 mb-14 md:mb-20 max-w-4xl relative">
                 <span class="absolute -top-6 left-4 text-7xl md:text-9xl text-red-800/50 font-serif leading-none pointer-events-none">“</span>
                 <div class="font-sans text-gray-300 space-y-4 md:space-y-6 text-[0.95rem] sm:text-base md:text-xl text-left md:text-justify font-light px-1 md:px-4 hyphens-auto">
@@ -845,7 +894,59 @@
             let currentView = 'home';
             const previousViews = [];
 
+            // ---------- Documental: YouTube se carga al tocar ----------
+            // embed: false abre el video en YouTube. El documental devuelve el error 150 al insertarlo
+            // (el propietario no permite reproducirlo en otros sitios); pasarlo a true cuando se quite esa restricción.
+            const DOC_VIDEOS = {
+                documental: { id: '_ngZRIhdNpY', title: 'Documental The Most Wanted', embed: false, play: 'Ver documental', strip: '▶ Documental' },
+                trailer: { id: 'gXYJOhfW6t8', title: 'Tráiler del documental The Most Wanted', embed: true, play: 'Ver tráiler', strip: '▶ Tráiler' }
+            };
+            const docScreen = $('doc-screen');
+            const docPlay = $('doc-play');
+            const docTabs = document.querySelectorAll('.doc-tab');
+            let docVideo = 'documental';
+
+            // Las vistas solo se ocultan, así que hay que quitar el iframe para que el audio no siga sonando.
+            function stopDocPlayer() {
+                docScreen.querySelector('iframe')?.remove();
+                docPlay.hidden = false;
+            }
+
+            function selectDocVideo(key) {
+                const v = DOC_VIDEOS[key];
+                docVideo = key;
+                stopDocPlayer();
+                $('doc-thumb').src = `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`;
+                $('doc-stamp-label').textContent = v.embed ? v.play : 'Ver en YouTube';
+                $('doc-strip-label').textContent = v.strip;
+                docPlay.href = 'https://www.youtube.com/watch?v=' + v.id;
+                docPlay.setAttribute('aria-label', v.embed ? 'Reproducir: ' + v.title : v.title + ' en YouTube (se abre en otra pestaña)');
+                docTabs.forEach(t => {
+                    const on = t.dataset.video === key;
+                    t.setAttribute('aria-pressed', on);
+                    t.classList.toggle('primary', on);
+                });
+            }
+
+            docPlay.addEventListener('click', (e) => {
+                const v = DOC_VIDEOS[docVideo];
+                if (!v.embed || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                const frame = document.createElement('iframe');
+                frame.src = `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`;
+                frame.title = v.title;
+                frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+                frame.allowFullscreen = true;
+                frame.referrerPolicy = 'strict-origin-when-cross-origin';
+                docScreen.appendChild(frame);
+                docPlay.hidden = true;
+                frame.focus();
+            });
+            docTabs.forEach(t => t.addEventListener('click', () => selectDocVideo(t.dataset.video)));
+            selectDocVideo(docVideo);
+
             function show(name) {
+                stopDocPlayer();
                 const target = views[name] || views.notfound;
                 Object.values(views).forEach(v => { v.classList.add('hidden'); v.classList.remove('fade-in'); });
                 target.classList.remove('hidden');
@@ -884,7 +985,10 @@
             $('btn-go-merch').addEventListener('click', (e) => go('merch', e));
             $('btn-go-project').addEventListener('click', (e) => go('project', e));
             $('btn-go-activation').addEventListener('click', (e) => go('activation', e));
-            $('btn-poster-details').addEventListener('click', (e) => go('project', e));
+            $('btn-poster-details').addEventListener('click', (e) => {
+                go('project', e);
+                $('documental').scrollIntoView({ block: 'start' });
+            });
 
             document.querySelectorAll('.btn-back').forEach(b => b.addEventListener('click', goBack));
             $('btn-go-home').addEventListener('click', (e) => go('home', e));
